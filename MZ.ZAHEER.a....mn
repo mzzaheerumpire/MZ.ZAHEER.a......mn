@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MZ Z RANKING - MZ ZAHEER | SYSTEM BREACH v3.1.8 FULL SCREEN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&amp;display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
+        
+        :root {
+            --primary: #00ff00;
+            --danger: #ff0000;
+            --accent: #ffff00;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: var(--primary);
+            font-family: 'VT323', monospace;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        
+        /* FULL SCREEN MATRIX - TWO LAYERS */
+        .matrix-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -3;
+            opacity: 0.28;
+        }
+        
+        .matrix-fg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -2;
+            opacity: 0.18;
+            filter: blur(1.2px);
+        }
+        
+        /* HEADER - FULL WIDTH TOP */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 72px;
+            background: linear-gradient(to right, rgba(0,255,0,0.18), rgba(0,0,0,0.95), rgba(0,255,0,0.18));
+            border-bottom: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 10000;
+            box-shadow: 0 0 30px var(--primary);
+            animation: header-glitch 700ms infinite linear;
+        }
+        
+        .header-left {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 32px;
+            letter-spacing: 6px;
+            text-shadow: 0 0 15px var(--primary);
+        }
+        
+        .header-center {
+            font-size: 24px;
+            color: var(--accent);
+            animation: blink 500ms infinite;
+            letter-spacing: 3px;
+        }
+        
+        .header-right {
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .status-dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse 900ms infinite;
+        }
+        
+        /* MAIN LAYOUT - FLEX WITH SCROLLABLE SIDEBARS */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 72px);
+            width: 100vw;
+            margin-top: 72px;
+            overflow: hidden;
+        }
+        
+        /* LEFT SIDEBAR - VERY TALL + SCROLLABLE */
+        .sidebar-left {
+            width: 310px;
+            background: rgba(0, 28, 0, 0.96);
+            border-right: 4px solid var(--primary);
+            overflow-y: auto;
+            padding: 18px 12px;
+            z-index: 900;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #111;
+        }
+        
+        .sidebar-title {
+            font-size: 21px;
+            margin-bottom: 14px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+            position: sticky;
+            top: 0;
+            background: rgba(0, 28, 0, 0.96);
+            z-index: 10;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .fake-list {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .fake-list div {
+            margin-bottom: 7px;
+            padding: 4px 8px;
+            background: rgba(0, 60, 0, 0.4);
+            border-left: 4px solid var(--primary);
+        }
+        
+        /* CENTER CONSOLE */
+        .center-console {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            position: relative;
+        }
+        
+        .console-header {
+            background: rgba(0, 255, 0, 0.12);
+            padding: 10px 20px;
+            border: 3px solid var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 19px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .console-body {
+            flex: 1;
+            background: rgba(0, 18, 0, 0.97);
+            border: 4px solid var(--primary);
+            padding: 18px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 45px var(--primary);
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(transparent, rgba(0,255,0,0.85), transparent);
+            animation: scan 1.4s linear infinite;
+            z-index: 20;
+            pointer-events: none;
+        }
+        
+        .terminal-log {
+            font-size: 17.5px;
+            line-height: 1.55;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 12px;
+        }
+        
+        .log-entry {
+            margin-bottom: 7px;
+            animation: fadeIn 300ms ease forwards;
+        }
+        
+        .log-entry.success { color: #00ff88; }
+        .log-entry.warning { color: #ffff00; }
+        .log-entry.danger { color: #ff4444; }
+        
+        /* RIGHT SIDEBAR - VERY TALL + SCROLLABLE */
+        .sidebar-right {
+            width: 340px;
+            background: rgba(0, 28, 0, 0.96);
+            border-left: 4px solid var(--primary);
+            overflow-y: auto;
+            padding: 18px 12px;
+            z-index: 900;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #111;
+        }
+        
+        /* PROGRESS BARS */
+        .progress-container {
+            margin: 22px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 22px;
+            background: #111;
+            border: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #ffff00);
+            width: 0%;
+        }
+        
+        /* GLOBAL ALERT */
+        .global-alert {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 0, 0, 0.92);
+            color: #fff;
+            padding: 18px 40px;
+            font-size: 28px;
+            border: 5px solid #ffff00;
+            box-shadow: 0 0 40px #ff0000;
+            z-index: 99999;
+            animation: alertPop 700ms ease;
+            text-align: center;
+            display: none;
+        }
+        
+        /* FOOTER */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            height: 52px;
+            background: rgba(0, 0, 0, 0.92);
+            border-top: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            font-size: 17px;
+            z-index: 11000;
+        }
+        
+        /* KEYFRAMES */
+        @keyframes header-glitch {
+            0% { transform: translate(0); }
+            12% { transform: translate(-4px, 4px); }
+            24% { transform: translate(4px, -4px); }
+            36% { transform: translate(-3px, 3px); }
+            48% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes pulse { 50% { opacity: 0.25; } }
+        @keyframes scan { 0% { top: -20px; } 100% { top: 110%; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes alertPop { 0% { transform: translateX(-50%) scale(0.5); } 100% { transform: translateX(-50%) scale(1); } }
+        
+        .glitch {
+            animation: glitch-text 900ms infinite;
+        }
+        
+        @keyframes glitch-text {
+            0% { text-shadow: 3px 3px #ff00ff, -3px -3px #00ffff; }
+            100% { text-shadow: -3px -3px #ff00ff, 3px 3px #00ffff; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FULL SCREEN MATRIX -->
+    <canvas id="matrix-bg" class="matrix-bg"></canvas>
+    <canvas id="matrix-fg" class="matrix-fg"></canvas>
+
+    <!-- HEADER FULL SCREEN TOP -->
+    <div class="header">
+        <div class="header-left">
+            ⚡ MZ ZAHEER ⚡<br>
+            <span style="font-size:18px;">MZ Z RANKING v3.1.8</span>
+        </div>
+        <div class="header-center glitch">
+            FULL SYSTEM BREACH • MZ CLOUD ACTIVE • DATA LEAK 100% LIVE
+        </div>
+        <div class="header-right">
+            <span>IP LIVE: <span id="live-ip">182.176.XX.XX</span></span>
+            <span class="status-dot"></span>
+            <span>CONNECTED • MZ CLOUD</span>
+            <span id="timer">00:00:00</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDEBAR - SUPER TALL SCROLLABLE (NO NUMBERS - ONLY TEXT) -->
+        <div class="sidebar-left" id="left-sidebar">
+            <div class="sidebar-title glitch">DEVICE FINGERPRINT LIVE</div>
+            
+            <div class="section">
+                <div class="fake-list" id="device-info"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">RUNNING PROCESSES (HACKED)</div>
+            <div class="section">
+                <div class="fake-list" id="processes-list"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">NETWORK CONNECTIONS</div>
+            <div class="section">
+                <div class="fake-list" id="network-list"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">FILE SYSTEM DUMP (PARTIAL)</div>
+            <div class="section">
+                <div class="fake-list" id="files-list"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">ADDITIONAL BREACH LOGS</div>
+            <div class="section">
+                <div class="fake-list" id="extra-logs-left"></div>
+            </div>
+            
+            <!-- Extra tall content for scrolling -->
+            <div style="height:800px; background:rgba(0,40,0,0.3); margin:30px 0; padding:20px; font-size:15px; line-height:2;">
+                SCROLL DOWN FOR MORE HACKED DATA<br>
+                MZ ZAHEER HAS FULL CONTROL<br>
+                EVERY APP • EVERY FILE • EVERY PHOTO<br>
+                DATA IS BEING SENT TO MZ CLOUD RIGHT NOW<br><br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]
+            </div>
+        </div>
+
+        <!-- CENTER CONSOLE -->
+        <div class="center-console">
+            <div class="console-header">
+                <span>TERMINAL • MZ ZAHEER LIVE BREACH LOG</span>
+                <span id="phase" style="color:#ffff00;">PHASE 3 • FULL EXTRACTION</span>
+            </div>
+            
+            <div class="console-body">
+                <div class="scan-line"></div>
+                <div class="terminal-log" id="terminal-log"></div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label"><span>DATA EXTRACTION</span><span id="prog1-text">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="prog1"></div></div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-label"><span>MZ CLOUD UPLOAD</span><span id="prog2-text">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="prog2"></div></div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-label"><span>ENCRYPTION CRACK</span><span id="prog3-text">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="prog3"></div></div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-label"><span>Z RANKING SYNC</span><span id="prog4-text">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="prog4"></div></div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR - SUPER TALL SCROLLABLE (NO NUMBERS - ONLY TEXT) -->
+        <div class="sidebar-right" id="right-sidebar">
+            <div class="sidebar-title glitch">MZ CLOUD DASHBOARD LIVE</div>
+            
+            <div class="section">
+                <strong style="color:#ffff00;">FILES LEAKING RIGHT NOW:</strong>
+                <div id="file-count" style="font-size:38px; color:#ffff00; text-align:center; margin:15px 0;">0 / 12,847</div>
+            </div>
+            
+            <div class="sidebar-title glitch">STOLEN MEDIA GALLERY</div>
+            <div id="photo-grid" style="display:grid; grid-template-columns: repeat(3,1fr); gap:8px;"></div>
+            
+            <div class="sidebar-title glitch">CONTACTS FULLY DUMPED</div>
+            <div class="section">
+                <div class="fake-list" id="contacts-list"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">RECENT MESSAGES LEAKED</div>
+            <div class="section">
+                <div class="fake-list" id="messages-list"></div>
+            </div>
+            
+            <div class="sidebar-title glitch">BANK &amp; PAYMENT APPS</div>
+            <div class="section">
+                <div class="fake-list" id="bank-list"></div>
+            </div>
+            
+            <!-- Extra tall content for scrolling -->
+            <div style="height:950px; background:rgba(0,40,0,0.3); margin:40px 0; padding:25px; font-size:15px; line-height:2.1;">
+                SCROLL DOWN FOR MORE DETAILS<br>
+                ALL PHOTOS • ALL VIDEOS • ALL CHATS<br>
+                EVERY LOCATION HISTORY<br>
+                EVERY SEARCH QUERY<br>
+                MZ ZAHEER HAS EVERYTHING<br><br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]<br>
+                [MORE FAKE DATA CONTINUES...]
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL FINAL ALERT -->
+    <div id="global-alert" class="global-alert">
+        🚨 ALL DATA NOW PERMANENTLY IN MZ ZAHEER CLOUD 🚨<br>
+        YOU HAVE BEEN FULLY COMPROMISED BY MZ Z RANKING
+    </div>
+
+    <!-- FOOTER BAR -->
+    <div class="footer-bar">
+        <div>PACKETS SENT: <span id="packets">1,284,673</span></div>
+        <div class="glitch">MZ ZAHEER • MZ Z RANKING • FULL BREACH PROTOCOL 2026</div>
+        <div>
+            REMAINING: <span id="remaining">00:32</span> 
+            <span onclick="speedUpHack()" style="cursor:pointer; color:#ffff00; margin-left:15px;">CLICK TO SPEED UP LEAK</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== FULL SCREEN MATRIX RAIN ====================
+        function createMatrix(canvasId, speed, opacity) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            const chars = "01アイウエオMZZAHEERHACKCLOUDIPDATASYSTEMBREACHMUHAMMADKARACHIPK0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const fontSize = 16;
+            let columns = canvas.width / fontSize;
+            let drops = Array(Math.floor(columns)).fill(1);
+            
+            function draw() {
+                ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#00ff00';
+                ctx.font = `${fontSize}px VT323`;
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            setInterval(draw, speed);
+        }
+        
+        createMatrix('matrix-bg', 28, 0.28);
+        createMatrix('matrix-fg', 48, 0.18);
+
+        // ==================== LIVE IP & TIMER ====================
+        let ipParts = [182, 176, 98, 44];
+        function updateLiveIP() {
+            ipParts[3] = Math.floor(Math.random() * 255);
+            document.getElementById('live-ip').textContent = `\( {ipParts[0]}. \){ipParts[1]}.\( {ipParts[2]}. \){ipParts[3]}`;
+        }
+        setInterval(updateLiveIP, 1400);
+
+        let seconds = 0;
+        function startTimer() {
+            setInterval(() => {
+                seconds++;
+                const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+                const s = String(seconds % 60).padStart(2, '0');
+                document.getElementById('timer').textContent = `\( {h}: \){m}:${s}`;
+            }, 1000);
+        }
+
+        // ==================== MASSIVE TERMINAL LOGS ====================
+        const masterLogs = [
+            "[+] MZ CLOUD LINK ESTABLISHED - FULL ACCESS",
+            "[+] BYPASSING ALL SECURITY LAYERS",
+            "[+] DEVICE FULLY COMPROMISED",
+            "[+] EXTRACTING EVERYTHING...",
+            "   All apps opened in background",
+            "   All files being copied",
+            "[+] LOCATION HISTORY SENT TO CLOUD",
+            "[+] PHOTOS & VIDEOS UPLOADING",
+            "[+] CHATS & MESSAGES DUMPED",
+            "[+] BANK DETAILS LEAKED",
+            "[+] MZ Z RANKING UPDATED - YOU ARE #1",
+            "[WARNING] NO WAY TO STOP THIS NOW",
+            "[+] FINAL UPLOAD TO MZ ZAHEER SERVER"
+        ];
+        
+        // Add hundreds of extra logs for length
+        for (let i = 1; i <= 120; i++) {
+            masterLogs.push(`[+] PACKET #${8000 + i} SENT SUCCESSFULLY TO MZ CLOUD`);
+        }
+
+        let logIndex = 0;
+        const terminal = document.getElementById('terminal-log');
+        
+        function printLog() {
+            if (logIndex >= masterLogs.length) {
+                logIndex = 30;
+                return;
+            }
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            if (masterLogs[logIndex].includes('WARNING')) entry.classList.add('danger');
+            else if (masterLogs[logIndex].includes('[+]')) entry.classList.add('success');
+            else entry.classList.add('warning');
+            entry.textContent = masterLogs[logIndex];
+            terminal.appendChild(entry);
+            terminal.scrollTop = terminal.scrollHeight;
+            logIndex++;
+            setTimeout(printLog, Math.random() * 380 + 220);
+        }
+
+        // ==================== FILL LEFT SIDEBAR WITH TONS OF TEXT (NO NUMBERS) ====================
+        function fillLeftSidebar() {
+            // Device info (text only)
+            const deviceHTML = `
+                <div>Model: High-end Android Device</div>
+                <div>OS: Latest Android Version</div>
+                <div>Security Status: FULLY BYPASSED</div>
+                <div>Root Access: GRANTED by MZ Zaheer</div>
+                <div>Current Location: Karachi, Sindh</div>
+                <div>WiFi Network: Connected &amp; Monitored</div>
+                <div>Bluetooth: All devices visible</div>
+                <div>Camera: Remote access enabled</div>
+                <div>Microphone: Listening active</div>
+            `;
+            document.getElementById('device-info').innerHTML = deviceHTML;
+
+            // Processes (long list)
+            const processes = ["System Service", "Background Sync", "Cloud Upload", "Data Extractor", "Screen Recorder", "Key Logger", "Location Tracker", "App Monitor", "File Copier", "Network Sniffer"];
+            let procHTML = '';
+            for (let i = 0; i < 35; i++) {
+                procHTML += `<div>✅ ${processes[i % processes.length]} - RUNNING UNDER MZ CONTROL</div>`;
+            }
+            document.getElementById('processes-list').innerHTML = procHTML;
+
+            // Network
+            const networks = ["Connected to MZ Server", "Data flowing to Germany mirror", "VPN tunnel active", "All traffic intercepted"];
+            let netHTML = '';
+            for (let i = 0; i < 28; i++) {
+                netHTML += `<div>🌐 ${networks[i % networks.length]}</div>`;
+            }
+            document.getElementById('network-list').innerHTML = netHTML;
+
+            // Files
+            const files = ["Photos folder copied", "Videos folder copied", "Chats backup complete", "Documents folder copied", "Downloads folder copied"];
+            let filesHTML = '';
+            for (let i = 0; i < 42; i++) {
+                filesHTML += `<div>📁 ${files[i % files.length]} - SENT TO CLOUD</div>`;
+            }
+            document.getElementById('files-list').innerHTML = filesHTML;
+
+            // Extra logs left
+            let extraLeft = '';
+            for (let i = 0; i < 25; i++) {
+                extraLeft += `<div>[LOG] Additional breach step ${i+1} completed</div>`;
+            }
+            document.getElementById('extra-logs-left').innerHTML = extraLeft;
+        }
+
+        // ==================== FILL RIGHT SIDEBAR WITH TONS OF TEXT ====================
+        function fillRightSidebar() {
+            // Photo grid
+            const grid = document.getElementById('photo-grid');
+            const icons = ['📸','🎥','🖼️','📱','📹','📼'];
+            for (let i = 0; i < 21; i++) {
+                const item = document.createElement('div');
+                item.style.height = '78px';
+                item.style.background = 'rgba(0,255,0,0.15)';
+                item.style.border = '2px solid #00ff00';
+                item.style.display = 'flex';
+                item.style.alignItems = 'center';
+                item.style.justifyContent = 'center';
+                item.style.fontSize = '38px';
+                item.textContent = icons[i % icons.length];
+                grid.appendChild(item);
+            }
+
+            // Contacts (long)
+            const contacts = ["Ahmed • Friend", "Fatima • Family", "Bilal • Colleague", "Sana • Relative", "Usman • Friend", "Ayesha • Contact", "Hamza • Friend", "Zainab • Family"];
+            let contHTML = '';
+            for (let i = 0; i < 32; i++) {
+                contHTML += `<div>👤 ${contacts[i % contacts.length]} - FULL PROFILE COPIED</div>`;
+            }
+            document.getElementById('contacts-list').innerHTML = contHTML;
+
+            // Messages
+            const msgs = ["Bhai kal milte hain", "Photo bhej na", "Bank transfer ho gaya", "Prank chal raha hai", "MZ Zaheer hack!", "Urgent call kar"];
+            let msgHTML = '';
+            for (let i = 0; i < 28; i++) {
+                msgHTML += `<div>💬 ${msgs[i % msgs.length]} - LEAKED</div>`;
+            }
+            document.getElementById('messages-list').innerHTML = msgHTML;
+
+            // Bank list
+            const banks = ["HBL Account - All transactions copied", "JazzCash - Balance & history dumped", "EasyPaisa - Full wallet leaked", "Payoneer - USD details sent"];
+            let bankHTML = '';
+            for (let i = 0; i < 22; i++) {
+                bankHTML += `<div>🏦 ${banks[i % banks.length]}</div>`;
+            }
+            document.getElementById('bank-list').innerHTML = bankHTML;
+        }
+
+        // ==================== PROGRESS ANIMATION ====================
+        function animateProgress() {
+            const bars = [
+                {el: 'prog1', txt: 'prog1-text'},
+                {el: 'prog2', txt: 'prog2-text'},
+                {el: 'prog3', txt: 'prog3-text'},
+                {el: 'prog4', txt: 'prog4-text'}
+            ];
+            bars.forEach((bar, i) => {
+                let p = 0;
+                const intv = setInterval(() => {
+                    p += Math.random() * 14 + 5;
+                    if (p > 100) p = 100;
+                    document.getElementById(bar.el).style.width = p + '%';
+                    document.getElementById(bar.txt).textContent = Math.floor(p) + '%';
+                    if (p === 100) {
+                        clearInterval(intv);
+                        if (i === 3) triggerFinalAlert();
+                    }
+                }, 120 + i * 60);
+            });
+        }
+
+        function triggerFinalAlert() {
+            document.getElementById('global-alert').style.display = 'block';
+            const final = document.createElement('div');
+            final.className = 'log-entry danger';
+            final.style.fontSize = '24px';
+            final.innerHTML = '🎯 YOU ARE NOW FULLY OWNED BY MZ ZAHEER 🎯<br>MZ Z RANKING #1 ACHIEVED';
+            terminal.appendChild(final);
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 220; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.textContent = ['🟩','🟨','🟥'][Math.floor(Math.random()*3)];
+                    c.style.position = 'fixed';
+                    c.style.left = Math.random() * 100 + 'vw';
+                    c.style.top = '-30px';
+                    c.style.fontSize = '26px';
+                    c.style.zIndex = 99999;
+                    document.body.appendChild(c);
+                    let y = -30;
+                    const move = setInterval(() => {
+                        y += 15;
+                        c.style.top = y + 'px';
+                        if (y > window.innerHeight) { clearInterval(move); c.remove(); }
+                    }, 18);
+                }, i * 1.8);
+            }
+        }
+
+        window.speedUpHack = function() {
+            printLog(); printLog(); printLog(); printLog();
+            document.getElementById('prog1').style.width = '100%';
+            document.getElementById('prog2').style.width = '100%';
+            document.getElementById('prog3').style.width = '100%';
+            document.getElementById('prog4').style.width = '100%';
+            document.getElementById('prog1-text').textContent = '100%';
+            document.getElementById('prog2-text').textContent = '100%';
+            document.getElementById('prog3-text').textContent = '100%';
+            document.getElementById('prog4-text').textContent = '100%';
+        };
+
+        // Packet counter
+        let packets = 1284673;
+        setInterval(() => {
+            packets += Math.floor(Math.random() * 2400) + 800;
+            document.getElementById('packets').textContent = packets.toLocaleString('en-US');
+        }, 380);
+
+        // START EVERYTHING
+        window.onload = function() {
+            startTimer();
+            fillLeftSidebar();
+            fillRightSidebar();
+            printLog();
+            animateProgress();
+            
+            console.log('%cMZ ZAHEER FULL SCREEN PRANK v3.1.8 READY - 100% FULL SCREEN + SCROLLABLE SIDEBARS', 'color:#00ff00; font-size:20px;');
+            console.log('Left & Right sidebars are now super tall and scrollable just like a real PC dashboard!');
+        };
+    </script>
+</body>
+</html>
